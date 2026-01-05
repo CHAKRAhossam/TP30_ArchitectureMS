@@ -10,12 +10,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * REST Controller for Car service with Istio mesh
+ * Demonstrates service mesh patterns with traffic management
+ * @author CHAKRA Hossam
+ */
 @RestController
 @RequestMapping("api/car")
 public class CarController {
     @Autowired
     private CarService carService;
 
+    /**
+     * Get all vehicles through service mesh
+     * @return List of car DTOs with client data
+     */
     @GetMapping
     public List<CarResponse> findAll() {
         return carService.findAll();
